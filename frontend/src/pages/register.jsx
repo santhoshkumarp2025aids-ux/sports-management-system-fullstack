@@ -1,9 +1,12 @@
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { registerSchema } from '../components/formschema/registerschema'
+
 function Register() {
+
     const navigate = useNavigate()
+
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(registerSchema)
     })
@@ -13,55 +16,94 @@ function Register() {
         alert("Registration Successful")
         navigate("/")
     }
+
     return (
-        <>
-            <h1>Sports Management System</h1>
-            <h2>User Registration</h2>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <label>Name:</label>
-                <input placeholder="Enter your Name." type="text"
-                    {...register("name")}/>
-                <p>{errors.name?.message}</p>
+        <div className="min-h-screen flex justify-center items-center bg-gradient-to-r from-blue-950 to-purple-900 p-4">
+            <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-2xl">
+                <h1 className="text-2xl font-bold text-center text-blue-900 mb-2">
+                Sports Management System</h1>
 
-                <label>Email:</label>
-                <input placeholder="Enter your email" type="email"
-                    {...register("email")}/>
-                <p>{errors.email?.message}</p>
+                <h2 className="text-3xl font-bold text-center text-purple-800 mb-6">
+                Create Account</h2>
 
-                <label>Password:</label>
-                <input placeholder="Enter password" type="password"
-                    {...register("password")}/>
-                <p>{errors.password?.message}</p>
+                <form onSubmit={handleSubmit(onSubmit)}>
+                    <label className="block font-semibold text-gray-700 mb-2">
+                    Name:</label>
 
-                <label>Age:</label>
-                <input placeholder="Enter your age" type="number"
-                    {...register("age")}/>
-                <p>{errors.age?.message}</p>
+                    <input className="w-full border border-gray-300 p-3 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Enter your name" type="text"{...register("name")}/>
+                    <p className="text-red-500 text-sm mb-3">
+                    {errors.name?.message}
+                    </p>
 
-                <label>Select Role:</label>
-                <select {...register("role")}>
-                    <option value="">Select Role</option>
-                    <option value="Organizer">Organizer</option>
-                    <option value="Team Manager">Team Manager</option>
-                    <option value="Player">Player</option>
-                    <option value="Viewer">Viewer</option>
-                </select>
-                <p>{errors.role?.message}</p>
+                    <label className="block font-semibold text-gray-700 mb-2">
+                    Email:</label>
+                    <input className="w-full border border-gray-300 p-3 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Enter your email" type="email" {...register("email")}/>
+                    <p className="text-red-500 text-sm mb-3">
+                    {errors.email?.message}</p>
+                    
+                    <label className="block font-semibold text-gray-700 mb-2">
+                    Password:</label>
 
-                <label>Select Sport:</label>
-                <select {...register("sport")}>
-                    <option value="">Select Sport</option>
-                    <option value="Cricket">Cricket</option>
-                    <option value="Football">Football</option>
-                    <option value="Basketball">Basketball</option>
-                    <option value="Volleyball">Volleyball</option>
-                    <option value="Badminton">Badminton</option>
-                    <option value="Tennis">Tennis</option>
-                </select>
-                <p>{errors.sport?.message}</p>
-                <button type="submit">Register</button>
-            </form>
-        </>
+                    <input className="w-full border border-gray-300 p-3 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Enter your password" type="password" {...register("password")}/>
+                    <p className="text-red-500 text-sm mb-3">
+                        {errors.password?.message}
+                    </p>
+
+                    <label className="block font-semibold text-gray-700 mb-2">
+                    Age:</label>
+                    <input className="w-full border border-gray-300 p-3 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Enter your age" type="number"{...register("age")}/>
+                    <p className="text-red-500 text-sm mb-3">
+                    {errors.age?.message}</p>
+
+                    <label className="block font-semibold text-gray-700 mb-2">
+                    Select Role:</label>
+
+                    <select className="w-full border border-gray-300 p-3 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    {...register("role")}>
+                        <option value="">Select Role</option>
+                        <option value="Organizer">Organizer</option>
+                        <option value="Team Manager">Team Manager</option>
+                        <option value="Player">Player</option>
+                    </select>
+                    <p className="text-red-500 text-sm mb-3">
+                    {errors.role?.message}</p>
+
+                    <label className="block font-semibold text-gray-700 mb-2">
+                    Select Sport:</label>
+
+                    <select className="w-full border border-gray-300 p-3 rounded-lg mb-5 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    {...register("sport")}>
+                        <option value="">Select Sport</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Football">Football</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Volleyball">Volleyball</option>
+                        <option value="Badminton">Badminton</option>
+                        <option value="Tennis">Tennis</option>
+                    </select>
+                    <p className="text-red-500 text-sm mb-4">
+                        {errors.sport?.message}
+                    </p>
+
+                    <button className="w-full bg-blue-800 text-white p-3 rounded-lg font-semibold hover:bg-purple-700
+                    "type="submit">Register</button>
+
+                </form>
+
+                <p className="text-center text-gray-600 mt-6">
+                    Already have an account?
+
+                    <Link to="/" className="text-blue-700 font-bold ml-1 hover:text-purple-700">
+                    Login Here
+                    </Link>
+                </p>
+
+            </div>
+        </div>
     )
 }
 

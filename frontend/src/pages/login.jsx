@@ -1,30 +1,81 @@
-
-import { useState } from 'react'
-
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 function Login() {
-const [email, setEmail] = useState("")
-const [password, setPassword] = useState("")
+    const navigate = useNavigate();
+    const [formdata, setformdata] = useState({
+        role: "",
+        email: "",
+        password: ""
+    });
 
-function print(e) {
-    e.preventDefault()
-    console.log("Email:", email)
-    console.log("Password:", password)
-}
-return (
-    <>
-    <h1>Sports Management System</h1>
-    <h2>Login Page</h2><br/>
-    <form onSubmit={print}>
-    <label>Email:</label>
-    <input type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
-        <br />
-        <label>Password:</label>
-        <input type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
-        <br /><br />
-        <button type="submit">Login</button>
-    </form>
-    </>
-)
+    function handlechange(e) {
+        setformdata({...formdata,[e.target.name]: e.target.value});
+    }
+
+    function handlelogin(e) {
+        e.preventDefault();
+        if (formdata.role === "") {
+            alert("Please select your role");
+            return;
+        }
+
+        console.log("Login Details:", formdata);
+
+        if (formdata.role === "admin") {
+            navigate("/admin/admindashboard");
+        }
+        else if (formdata.role === "organizer") {
+            navigate("/organizer/organizerdashboard");
+        }
+        else if (formdata.role === "teammanager") {
+            navigate("/teammanager/teammanagerdashboard");
+        }
+        else if (formdata.role === "player") {
+            navigate("/player/playerdashboard");
+        }
+    }
+
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-950 to-purple-900 p-4">
+        <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-2xl">
+            <h1 className="text-3xl font-bold text-center text-blue-900 mb-2">Sports Management System</h1>
+            <h2 className="text-center text-gray-500 mb-6" >Login</h2>
+            <form onSubmit={handlelogin}>
+                <label className="block font-semibold mb-2">Select Role:</label>
+                <br />
+                <select  className="w-full border p-3 rounded-lg mb-4" name="role" value={formdata.role} onChange={handlechange}>
+                    <option value="">Select Role</option>
+                    <option value="admin">Admin</option>
+                    <option value="organizer">Organizer</option>
+                    <option value="teammanager">Team Manager</option>
+                    <option value="player">Player</option>
+                </select>
+                <br /><br />
+
+                <label className="block font-semibold mb-2">Email:</label>
+                <br />
+                <input  className="w-full border p-3 rounded-lg mb-4" 
+                type="email" name="email" placeholder="Enter Email" value={formdata.email}
+                    onChange={handlechange} required/>
+                <br /><br />
+
+                <label className="block font-semibold mb-2">Password:</label>
+                <br />
+                <input   className="w-full border p-3 rounded-lg mb-6"
+                type="password" name="password" placeholder="Enter Password" value={formdata.password} 
+                onChange={handlechange} required/>
+                <br /><br />
+
+                <button  className="w-full bg-blue-800 text-white p-3 rounded-lg hover:bg-purple-700" type="submit">Login</button>
+
+            </form>
+            <p>
+                Don't have an account?
+                <Link className="text-blue-700 font-bold ml-1"to="/register"> Register Here</Link>
+            </p>
+        </div>
+        </div>
+    );
 }
 
-export default Login
+export default Login;
