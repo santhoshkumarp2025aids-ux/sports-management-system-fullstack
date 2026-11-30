@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form'
 import { useNavigate, Link } from 'react-router-dom'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { registerSchema } from '../components/formschema/registerschema'
+import API from "../components/api"
 
 function Register() {
 
@@ -11,11 +12,32 @@ function Register() {
         resolver: zodResolver(registerSchema)
     })
 
-    function onSubmit(data) {
+  {/*  function onSubmit(data) {
         console.log(data)
         alert("Registration Successful.")
         navigate("/")
     }
+        */}
+
+        async function onSubmit(data) {
+    try {
+        const response = await API.post("/api/register", data)
+
+        alert(response.data.message)
+        navigate("/")
+    }
+   catch (error) {
+    console.log("Registration Error:", error)
+
+    if (error.response) {
+        alert(error.response.data.message)
+    }
+    else {
+        alert(error.message)
+    }
+}
+}
+
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-gradient-to-r from-blue-950 to-purple-900 p-4">
@@ -55,7 +77,7 @@ function Register() {
                     <label className="block font-semibold text-gray-700 mb-2">
                     Age:</label>
                     <input className="w-full border border-gray-300 p-3 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter your age" type="number"{...register("age")}/>
+                    placeholder="Enter your age" type="number"{...register("age", { valueAsNumber: true })}/>
                     <p className="text-red-500 text-sm mb-3">
                     {errors.age?.message}</p>
 
