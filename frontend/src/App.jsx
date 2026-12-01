@@ -32,7 +32,7 @@ function App() {
 
           <Route path="/admin" element={<AdminLayout />}>
           <Route path="admindashboard" element={<AdminDashboard />} />
-          <Route path="usersdetails" element={<UserDetails />} />
+          <Route path="users" element={<UserDetails />} />
           <Route path="adminsettings" element={<AdminSettings />} />
         </Route>
 

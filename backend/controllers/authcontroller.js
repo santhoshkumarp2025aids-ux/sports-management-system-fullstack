@@ -1,21 +1,20 @@
 const User = require("../models/user")
 const bcrypt = require("bcryptjs")
 
-// User Registration
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age, role, sport } = req.body
 
-        // Check missing details
-        if (!name || !email || !password || !age || !role || !sport) {
-            return res.status(400).json({
-                success: false,
-                message: "Please fill all the details"
-            })
-        }
+    
+        // if (!name || !email || !password || !age || !role || !sport) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "Please fill all the details"
+        //     })
+        // }
 
-        // Check duplicate email
         const existingUser = await User.findOne({ email })
+        console.log(existingUser)
 
         if (existingUser) {
             return res.status(400).json({
@@ -24,10 +23,10 @@ const registerUser = async (req, res) => {
             })
         }
 
-        // Hash password
+
         const hashedPassword = await bcrypt.hash(password, 10)
 
-        // Store user details
+        
         const newUser = new User({
             name,
             email,
@@ -41,7 +40,8 @@ const registerUser = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message: "Registration successful"
+            message: "Registration successful",
+            data:newUser
         })
 
     }
@@ -53,4 +53,80 @@ const registerUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser }
+const loginUser = async (req, res) => {
+    try {
+        const { email, password, role } = req.body
+
+        const user = await User.findOne({ email })
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            })
+        }
+
+        const passwordMatch = await bcrypt.compare(password, user.password)
+
+        if (!passwordMatch) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid password"
+            })
+        }
+
+        let selectedRole = ""
+
+        if (role === "organizer") {
+            selectedRole = "Organizer"
+        }
+        else if (role === "teammanager") {
+            selectedRole = "Team Manager"
+        }
+        else if (role === "player") {
+            selectedRole = "Player"
+        }
+
+        if (user.role !== selectedRole) {
+            return res.status(403).json({
+                success: false,
+                message: "Selected role does not match your registered role"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Login successful",
+            role: role
+        })
+
+    }
+    catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+
+    const getAllUsers = async (req, res) => {
+    try {
+        const users = await User.find().select("-password")
+
+        res.status(200).json({
+            success: true,
+            users: users
+        })
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch users",
+            error: error.message
+        })
+    }
+}
+
+
+module.exports = { registerUser , loginUser, getAllUsers}

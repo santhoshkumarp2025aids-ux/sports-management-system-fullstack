@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import API from "../components/api"
 function Login() {
     const navigate = useNavigate();
     const [formdata, setformdata] = useState({
@@ -12,28 +13,41 @@ function Login() {
         setformdata({...formdata,[e.target.name]: e.target.value});
     }
 
-    function handlelogin(e) {
-        e.preventDefault();
-        if (formdata.role === "") {
-            alert("Please select your role");
-            return;
+    async function handlelogin(e) {
+    e.preventDefault()
+
+    if (formdata.role === "") {
+        alert("Please select your role")
+        return
+    }
+
+    try {
+        const response = await API.post("/api/login", formdata)
+
+        alert(response.data.message)
+
+        if (response.data.role === "organizer") {
+            navigate("/organizer/organizerdashboard")
+        }
+        else if (response.data.role === "teammanager") {
+            navigate("/teammanager/teammanagerdashboard")
+        }
+        else if (response.data.role === "player") {
+            navigate("/player/playerdashboard")
         }
 
-        console.log("Login Details:", formdata);
+    }
+    catch (error) {
+        console.log("Login Error:", error)
 
-        if (formdata.role === "admin") {
-            navigate("/admin/admindashboard");
+        if (error.response) {
+            alert(error.response.data.message)
         }
-        else if (formdata.role === "organizer") {
-            navigate("/organizer/organizerdashboard");
-        }
-        else if (formdata.role === "teammanager") {
-            navigate("/teammanager/teammanagerdashboard");
-        }
-        else if (formdata.role === "player") {
-            navigate("/player/playerdashboard");
+        else {
+            alert("Server connection failed")
         }
     }
+}
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-950 to-purple-900 p-4">
