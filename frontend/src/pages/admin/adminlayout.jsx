@@ -10,7 +10,7 @@ function Adminlayout() {
                 <nav className="bg-blue-900 text-white p-6 md:w-60 min-h-full">
 
                     <Link className="block p-3 hover:bg-blue-700 rounded" to="/admin/admindashboard">
-                    Dashboard</Link>
+                    Dashboard.</Link>
                     <Link className="block p-3 hover:bg-blue-700 rounded" to="/admin/settings">
                     Settings</Link>
                     <Link className="block p-3 hover:bg-blue-700 rounded" to="/admin/users">
