@@ -1,9 +1,11 @@
 require("dotenv").config()
-const authRoutes = require("./routes/authroutes")
 
 const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
+
+const authRoutes = require("./routes/authroutes")
+const errormiddleware = require("./middleware/errormiddleware")
 
 const app = express()
 
@@ -24,6 +26,8 @@ app.get("/api/get", (req, res) => {
         message: "Sports Management System API is working"
     })
 })
+
+app.use(errormiddleware)
 
 app.listen(5000, () => {
     console.log("Server running on port 5000")

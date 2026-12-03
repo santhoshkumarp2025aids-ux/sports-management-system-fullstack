@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../components/api"
+
 function Login() {
     const navigate = useNavigate();
     const [formdata, setformdata] = useState({
@@ -10,7 +11,8 @@ function Login() {
     });
 
     function handlechange(e) {
-        setformdata({...formdata,[e.target.name]: e.target.value});
+        setformdata({...formdata,
+            [e.target.name]: e.target.value});
     }
 
     async function handlelogin(e) {
@@ -25,6 +27,9 @@ function Login() {
         const response = await API.post("/api/login", formdata)
 
         alert(response.data.message)
+
+        localStorage.setItem("token", response.data.token);
+
 
         if (response.data.role === "organizer") {
             navigate("/organizer/organizerdashboard")
