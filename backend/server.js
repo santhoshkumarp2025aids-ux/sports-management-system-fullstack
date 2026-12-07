@@ -5,7 +5,7 @@ const cors = require("cors")
 const connectDB = require("./config/db")
 
 const authRoutes = require("./routes/authroutes")
-const errormiddleware = require("./middleware/errormiddleware")
+
 
 const app = express()
 
@@ -14,6 +14,37 @@ app.use(express.json())
 
 connectDB()
 app.use("/api", authRoutes)
+
+
+const errormiddleware = require("./middleware/errormiddleware")
+const ratelimitmiddleware = require("./middleware/ratelimitmiddleware")
+
+const allowedorigin = ["http://localhost:5173"]
+
+const corsOption = {
+    origin: function (origin, callback) {
+        if (!origin) {
+            return callback(null, true)
+        }
+
+        if (allowedorigin.includes(origin)) {
+            callback(null, true)
+        } else {
+            callback(new Error("Not Allowed By CORS"))
+        }
+    },
+
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}
+
+app.use(cors(corsOption))
+app.use(express.json())
+
+app.use(ratelimitmiddleware)
+app.use("/api/auth",ratelimitmiddleware, authRoutes)
+app.use(errormiddleware)
+
 
 app.get("/", (req, res) => {
     res.send("Welcome to Sports Management System Backend")
@@ -26,8 +57,6 @@ app.get("/api/get", (req, res) => {
         message: "Sports Management System API is working"
     })
 })
-
-app.use(errormiddleware)
 
 app.listen(5000, () => {
     console.log("Server running on port 5000")
