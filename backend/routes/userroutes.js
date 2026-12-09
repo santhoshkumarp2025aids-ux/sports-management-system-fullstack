@@ -6,7 +6,8 @@ const {
     getuserbyId,
     updateUserProfile,
     uploadProfilePhoto,
-    getUserProfile
+    getUserProfile,
+    getProfilePhoto
 } = require("../controllers/usercontroller")
 
 const authmiddleware = require("../middleware/authmiddleware")
@@ -43,6 +44,12 @@ router.get(
     "/get-profile",
     authmiddleware,
     getUserProfile
+)
+
+router.get(
+    "/get-profile-photo",
+    authmiddleware,
+    getProfilePhoto
 )
 
 module.exports = router

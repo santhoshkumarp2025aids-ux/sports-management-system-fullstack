@@ -7,19 +7,15 @@ const connectDB = require("./config/db")
 const authRoutes = require("./routes/authroutes")
 const userRoutes = require("./routes/userroutes")
 
-const app = express()
-
-app.use(cors())
-app.use(express.json())
-
-connectDB()
-app.use("/api", authRoutes)
-
-
 const errormiddleware = require("./middleware/errormiddleware")
 const ratelimitmiddleware = require("./middleware/ratelimitmiddleware")
 
-const allowedorigin = ["http://localhost:5173"]
+const app = express()
+
+const allowedorigin = [
+    "http://localhost:5173",
+    "https://sports-management-system-fullstack.vercel.app"
+]
 
 const corsOption = {
     origin: function (origin, callback) {
@@ -41,16 +37,16 @@ const corsOption = {
 app.use(cors(corsOption))
 app.use(express.json())
 
-app.use(ratelimitmiddleware)
-app.use("/api/auth",ratelimitmiddleware, authRoutes)
-app.use("/api/users",ratelimitmiddleware, userRoutes)
-app.use(errormiddleware)
+connectDB()
 
+app.use(ratelimitmiddleware)
+
+app.use("/api/auth", authRoutes)
+app.use("/api/users", userRoutes)
 
 app.get("/", (req, res) => {
     res.send("Welcome to Sports Management System Backend")
 })
-
 
 app.get("/api/get", (req, res) => {
     res.status(200).json({
@@ -59,6 +55,6 @@ app.get("/api/get", (req, res) => {
     })
 })
 
-app.listen(5000, () => {
-    console.log("Server running on port 5000")
-})
+app.use(errormiddleware)
+
+module.exports = app
