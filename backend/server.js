@@ -5,7 +5,7 @@ const cors = require("cors")
 const connectDB = require("./config/db")
 
 const authRoutes = require("./routes/authroutes")
-
+const userRoutes = require("./routes/userroutes")
 
 const app = express()
 
@@ -43,6 +43,7 @@ app.use(express.json())
 
 app.use(ratelimitmiddleware)
 app.use("/api/auth",ratelimitmiddleware, authRoutes)
+app.use("/api/users",ratelimitmiddleware, userRoutes)
 app.use(errormiddleware)
 
 

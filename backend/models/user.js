@@ -27,6 +27,11 @@ const userSchema = new mongoose.Schema({
     sport: {
         type: String,
         required: true
+    },
+
+    profilePhotoKey:{
+        type:String,
+        default:null
     }
 })
 
